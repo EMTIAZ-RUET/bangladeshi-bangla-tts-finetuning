@@ -1,3 +1,5 @@
+<img src="header.png" alt="02 · Chatterbox full fine-tune (888k)" width="100%">
+
 # 02 · Chatterbox full fine-tune (~888k steps)
 
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-chatterbox--888k-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-chatterbox-888k) [![demo](https://img.shields.io/badge/demo-try%20it-blue)](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-demo-chatterbox) [![downloads](https://img.shields.io/badge/downloads-530%20/%20month-brightgreen)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-chatterbox-888k)

@@ -1,3 +1,5 @@
+<img src="header.png" alt="04 · XTTS HiFi-GAN decoder" width="100%">
+
 # 04 · XTTS HiFi-GAN decoder fine-tune (experimental)
 
 [![status](https://img.shields.io/badge/status-experimental-orange)](#) [![base](https://img.shields.io/badge/base-XTTS%20checkpoint%20406000-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-xtts-v2-checkpoints)

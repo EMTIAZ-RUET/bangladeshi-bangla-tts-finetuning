@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangladeshi Bangla TTS</title>
+<meta name="description" content="Training and inference code for 11 Bangladeshi Bangla text-to-speech pipelines, with audio samples and links to Hugging Face weights.">
+<meta property="og:title" content="Bangladeshi Bangla TTS"><meta property="og:description" content="11 Bangla TTS pipelines: training + inference code, audio samples, Hugging Face weights.">
+<meta property="og:image" content="https://emtiaz-ruet.github.io/bangladeshi-bangla-tts-finetuning/assets/social-preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎙️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1420;--card:#161c2b;--line:rgba(255,255,255,.1);--text:#e8ecf4;--muted:#a7b2c8;--theme:#7eaaf0;--theme2:#a993ff}
+@media (prefers-color-scheme: light){:root:not([data-theme=dark]){--bg:#f6f8fb;--card:#fff;--line:rgba(0,0,0,.09);--text:#1b2230;--muted:#5d6676;--theme:#2560b1;--theme2:#6b4fd8}}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif}
+a{color:var(--theme);text-decoration:none} a:hover{text-decoration:underline} .wrap{max-width:1120px;margin:0 auto;padding:0 20px} .bn{font-family:'Noto Sans Bengali',Inter,sans-serif}
+nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap} nav b{font-family:Lora,serif;font-size:17px;margin-right:auto} nav a{color:var(--muted);font-weight:500;font-size:14px}
+.hero{padding:34px 0 10px} .hero img{width:100%;border-radius:22px;display:block;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px} .btn{display:inline-flex;gap:8px;align-items:center;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.btn:hover{text-decoration:none;border-color:var(--theme)} .btn.p{background:linear-gradient(90deg,#2560b1,#5b46d6);color:#fff;border:0}
+section{padding:46px 0 0} h2{font:700 30px/1.2 Lora,serif;margin:0} h2::after{content:"";display:block;width:48px;height:3px;margin-top:10px;border-radius:3px;background:linear-gradient(90deg,var(--theme),var(--theme2))}
+.sub{color:var(--muted);margin:12px 0 20px;max-width:780px}
+.ab{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px} .ab p{margin:6px 0 10px;font-size:16.5px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px} .pair audio{width:100%;height:38px} .lbl{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;margin-bottom:6px}
+.lbl.base{background:rgba(242,120,120,.15);color:#f28b8b} .lbl.ft{background:rgba(95,212,168,.15);color:#3fbf8f}
+.samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px} .sample{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.sample p{margin:0;font-size:16px} .sample audio{width:100%;height:36px} .tag{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--theme) 15%,transparent);color:var(--theme)} .ok{color:#3fbf8f;font-weight:600;font-size:12.5px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px} .filters button{font:600 13.5px Inter;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.filters button.on{background:var(--theme);border-color:var(--theme);color:#0f1420}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px} .card,.sample,.pair>div{min-width:0} .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--a);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.25)} .card.hide{display:none}
+.top{display:flex;justify-content:space-between;align-items:center} .num{font:700 13px Inter;color:#0f1420;background:var(--a);border-radius:6px;padding:1px 8px} .fam{font-size:12px;font-weight:700;color:var(--a);text-transform:uppercase;letter-spacing:.08em}
+.card h3{font:700 20px/1.2 Lora,serif;margin:2px 0 0} .card p{margin:0;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px} .chips span{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--text)}
+.cmd{display:flex;gap:8px;align-items:center;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 10px}
+.cmd code{flex:1;overflow-x:auto;white-space:nowrap;font:12.5px ui-monospace,Menlo,monospace;color:var(--text)} .copy{font:600 12px Inter;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:7px;padding:4px 9px;cursor:pointer}
+.links{display:flex;gap:14px;margin-top:auto;font-weight:600;font-size:13.5px}
+.fig{width:100%;border-radius:18px;display:block;border:1px solid var(--line)}
+footer{margin-top:56px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+@media (max-width:900px){.grid,.samples{grid-template-columns:repeat(2,minmax(0,1fr))}} @media (max-width:600px){.grid,.samples,.pair{grid-template-columns:minmax(0,1fr)} .wrap{padding:0 16px}}
+</style></head>
+<body>
+<nav><div class="wrap"><b>🎙️ Bangla TTS</b><a href="#listen">Listen</a><a href="#pipelines">Pipelines</a><a href="#choose">Which model?</a><a href="#map">Repo map</a><a href="https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning">GitHub</a><a href="https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub">Hugging Face</a></div></nav>
+<header class="hero"><div class="wrap">
+<img src="assets/banner.png" alt="Bangladeshi Bangla TTS: 11 text-to-speech pipelines, from a CPU-friendly VITS to zero-shot voice cloning">
+<div class="cta"><a class="btn p" href="#listen">🔊 Listen to the samples</a><a class="btn" href="https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning">💻 Code on GitHub</a><a class="btn" href="https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub">🤗 Models &amp; demos</a><a class="btn" href="https://arxiv.org/abs/2610.09211">📄 BanglaBox paper</a></div>
+</div></header>
+<main class="wrap">
+<section id="listen"><h2>Listen: before and after fine-tuning</h2>
+<p class="sub">The VITS model on the same sentences, before and after fine-tuning on Bangladeshi Bangla. Press play on both and compare.</p>
+<div class="ab"><div class="abh"><b>1. Pronunciation</b></div><p class="bn">অনুমোদিতভাবে ছুটি নেওয়া শৃঙ্খলাভঙ্গ হিসেবে গণ্য হয় এবং এধরনের আচরণের জন্য প্রশাসনিক ব্যবস্থা নেওয়া হতে পারে।</p>
+<div class="pair"><div><span class="lbl base">Before</span><audio controls preload="none" src="audio-comparisons/01-pronunciation/base_model.mp3"></audio></div>
+<div><span class="lbl ft">After fine-tuning</span><audio controls preload="none" src="audio-comparisons/01-pronunciation/fine_tuned.mp3"></audio></div></div></div><div class="ab"><div class="abh"><b>2. Statement vs question tone</b></div><p class="bn">তোমার জীবনের এমন একটি ঘটনা কি আছে যা তোমার চিন্তাধারা, বিশ্বাস বা ভবিষ্যৎ পরিকল্পনায় গভীর প্রভাব ফেলেছে?</p>
+<div class="pair"><div><span class="lbl base">Before</span><audio controls preload="none" src="audio-comparisons/02-question-tone/base_model.mp3"></audio></div>
+<div><span class="lbl ft">After fine-tuning</span><audio controls preload="none" src="audio-comparisons/02-question-tone/fine_tuned.mp3"></audio></div></div></div><div class="ab"><div class="abh"><b>3. Conversational tone</b></div><p class="bn">ছুটি গ্রহণের ক্ষেত্রে প্রত্যেক কর্মীরই উচিৎ প্রতিষ্ঠানের নির্ধারিত নিয়ম অনুসরণ করা এবং পূর্বানুমতি নিয়ে আবেদন করা।</p>
+<div class="pair"><div><span class="lbl base">Before</span><audio controls preload="none" src="audio-comparisons/03-conversational-tone/base_model.mp3"></audio></div>
+<div><span class="lbl ft">After fine-tuning</span><audio controls preload="none" src="audio-comparisons/03-conversational-tone/fine_tuned.mp3"></audio></div></div></div><div class="ab"><div class="abh"><b>4. Natural sentence endings</b></div><p class="bn">সময়কে সম্মান করো, কারণ একবার হারিয়ে গেলে তা আর কখনো ফিরে আসে না।</p>
+<div class="pair"><div><span class="lbl base">Before</span><audio controls preload="none" src="audio-comparisons/04-sentence-endings/base_model.mp3"></audio></div>
+<div><span class="lbl ft">After fine-tuning</span><audio controls preload="none" src="audio-comparisons/04-sentence-endings/fine_tuned.mp3"></audio></div></div></div><div class="ab"><div class="abh"><b>5. Steady volume</b></div><p class="bn">জীবনে সফলতা অর্জন করতে হলে ধৈর্য এবং পরিশ্রমের কোনো বিকল্প নেই। প্রতিটি মানুষ নিজের পথে চলার সময় বিভিন্ন প্রতিবন্ধকতার সম্মুখীন হয়, তবে সেগুলি মোকাবিলা করার ক্ষমতা এবং মনোবলই একজন মানুষের প্রকৃত শক্তি।</p>
+<div class="pair"><div><span class="lbl base">Before</span><audio controls preload="none" src="audio-comparisons/05-volume-consistency/base_model.mp3"></audio></div>
+<div><span class="lbl ft">After fine-tuning</span><audio controls preload="none" src="audio-comparisons/05-volume-consistency/output_100_epoch.mp3"></audio></div></div></div><div class="ab"><div class="abh"><b>6. No cut-off words</b></div><p class="bn">আমি গতকাল বিকেলে যখন বাসা থেকে বেরিয়ে বইমেলায় যাচ্ছিলাম, তখন হঠাৎ করে আকাশ মেঘে ঢেকে যায়।</p>
+<div class="pair"><div><span class="lbl base">Before</span><audio controls preload="none" src="audio-comparisons/06-word-cutting/base_model.mp3"></audio></div>
+<div><span class="lbl ft">After fine-tuning</span><audio controls preload="none" src="audio-comparisons/06-word-cutting/finetuned.mp3"></audio></div></div></div><div class="ab"><div class="abh"><b>7. Continuous reading</b></div><p class="bn">যেকোনো সিদ্ধান্ত নেওয়ার আগে, চিন্তা করো, পরামর্শ নাও, ভেবেচিন্তে পদক্ষেপ নাও, এবং ফলাফল সম্পর্কে আগে থেকেই ধারণা রাখো।</p>
+<div class="pair"><div><span class="lbl base">Before</span><audio controls preload="none" src="audio-comparisons/07-continuous-reading/base_model.mp3"></audio></div>
+<div><span class="lbl ft">After fine-tuning</span><audio controls preload="none" src="audio-comparisons/07-continuous-reading/fine_tuned.mp3"></audio></div></div></div>
+<h3 style="font:700 20px Lora,serif;margin:30px 0 12px">Zero-shot voice cloning with BanglaBox</h3>
+<div class="samples"><div class="sample"><span class="tag">Conjunct clusters</span><p class="bn">কর্তৃপক্ষ স্বাস্থ্যবিধি কঠোরভাবে বাস্তবায়ন করছে।</p><audio controls preload="none" src="https://huggingface.co/datasets/EMTIAZZ/banglabox-bangladeshi-bangla-eval/resolve/main/stress_set/audio/w2_Complex_juktakkhor_3__d2.wav"></audio><span class="ok">✓ 0% CER</span></div><div class="sample"><span class="tag">Numerals</span><p class="bn">২০২৪ সালে দেশের জনসংখ্যা প্রায় ১৭ কোটি ছাড়িয়েছে।</p><audio controls preload="none" src="https://huggingface.co/datasets/EMTIAZZ/banglabox-bangladeshi-bangla-eval/resolve/main/stress_set/audio/w2_Numerics_0__d1.wav"></audio><span class="ok">✓ 0% CER</span></div><div class="sample"><span class="tag">Code-mixed English</span><p class="bn">দয়া করে আপনার email আর password ভেরিফাই করুন।</p><audio controls preload="none" src="https://huggingface.co/datasets/EMTIAZZ/banglabox-bangladeshi-bangla-eval/resolve/main/stress_set/audio/w2_Code-mixed_English_2__d1.wav"></audio><span class="ok">✓ 0% CER</span></div></div>
+<p class="sub" style="margin-top:12px">Real outputs from the released <a href="https://huggingface.co/datasets/EMTIAZZ/banglabox-bangladeshi-bangla-eval">evaluation set</a>; an ASR model transcribed each with zero errors.</p>
+</section>
+<section id="pipelines"><h2>11 pipelines</h2>
+<p class="sub">Each card links to its folder (training + inference code), its weights and its live demo. Copy the command to get started.</p>
+<div class="filters" role="group" aria-label="Filter pipelines"><button class="on" data-f="all">All</button><button data-f="clone">Voice cloning</button><button data-f="cpu">Runs on CPU</button><button data-f="gpu">GPU</button><button data-f="research">Research</button></div>
+<div class="grid"><article class="card" data-tags="clone gpu" style="--a:#7eaaf0"><div class="top"><span class="num">01</span><span class="fam">Chatterbox</span></div>
+<h3>BanglaBox</h3><p>Chatterbox + LoRA, the paper model. 2.4% CER on the stress set.</p><div class="chips"><span>voice cloning</span><span>GPU 24 GB</span><span>★ recommended</span></div>
+<div class="cmd"><code>huggingface-cli download EMTIAZZ/banglabox-bangladeshi-bangla-tts --local-dir banglabox</code><button class="copy" data-cmd="huggingface-cli download EMTIAZZ/banglabox-bangladeshi-bangla-tts --local-dir banglabox" aria-label="Copy command">Copy</button></div>
+<div class="links"><a href="https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/main/models/01-banglabox-chatterbox-lora">💻 Code</a> <a href="https://huggingface.co/EMTIAZZ/banglabox-bangladeshi-bangla-tts">🤗 Weights</a> <a href="https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-demo-chatterbox">▶ Demo</a></div></article>
+<article class="card" data-tags="clone gpu" style="--a:#7eaaf0"><div class="top"><span class="num">02</span><span class="fam">Chatterbox</span></div>
+<h3>Chatterbox 888k</h3><p>Full T3 fine-tune with a Bangla tokenizer. Most downloaded model.</p><div class="chips"><span>voice cloning</span><span>Modal H100</span></div>
+<div class="cmd"><code>huggingface-cli download EMTIAZZ/bangladeshi-bangla-tts-chatterbox-888k --local-dir chatterbox-888k</code><button class="copy" data-cmd="huggingface-cli download EMTIAZZ/bangladeshi-bangla-tts-chatterbox-888k --local-dir chatterbox-888k" aria-label="Copy command">Copy</button></div>
+<div class="links"><a href="https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/main/models/02-chatterbox-full-finetune">💻 Code</a> <a href="https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-chatterbox-888k">🤗 Weights</a> <a href="https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-demo-chatterbox">▶ Demo</a></div></article>
+<article class="card" data-tags="clone gpu" style="--a:#a993ff"><div class="top"><span class="num">03</span><span class="fam">Coqui</span></div>
+<h3>XTTS v2</h3><p>Clone a voice from 6–12 s of audio. 406,521 training steps.</p><div class="chips"><span>voice cloning</span><span>GPU 6 GB+</span></div>
+<div class="cmd"><code>python inference/inference.py --text &quot;আমি বাংলায় কথা বলতে পারি।&quot; --output out.wav</code><button class="copy" data-cmd="python inference/inference.py --text &quot;আমি বাংলায় কথা বলতে পারি।&quot; --output out.wav" aria-label="Copy command">Copy</button></div>
+<div class="links"><a href="https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/main/models/03-xtts-v2">💻 Code</a> <a href="https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-xtts-v2">🤗 Weights</a> <a href="https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-demo-xtts">▶ Demo</a></div></article>
+<article class="card" data-tags="research gpu" style="--a:#a993ff"><div class="top"><span class="num">04</span><span class="fam">Coqui</span></div>
+<h3>XTTS HiFi-GAN decoder</h3><p>Decoder fine-tune on GPT latents. Experimental, no released weights.</p><div class="chips"><span>vocoder</span><span>experimental</span></div>
+<div class="cmd"><code>modal run training/train_hifigan_modal.py --action train</code><button class="copy" data-cmd="modal run training/train_hifigan_modal.py --action train" aria-label="Copy command">Copy</button></div>
+<div class="links"><a href="https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/main/models/04-xtts-hifigan-decoder">💻 Code</a></div></article>
+<article class="card" data-tags="gpu" style="--a:#f2a65a"><div class="top"><span class="num">05</span><span class="fam">LLM</span></div>
+<h3>Orpheus 3B</h3><p>Llama-based TTS with LoRA; emotion tags like &lt;laugh&gt;.</p><div class="chips"><span>LLM-based</span><span>GPU 16 GB+</span></div>
+<div class="cmd"><code>python inference/inference.py</code><button class="copy" data-cmd="python inference/inference.py" aria-label="Copy command">Copy</button></div>
+<div class="links"><a href="https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/main/models/05-orpheus-3b-lora">💻 Code</a> <a href="https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-orpheus-3b-high-data">🤗 Weights</a> <a href="https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-demo-orpheus">▶ Demo</a></div></article>
+<article class="card" data-tags="cpu" style="--a:#5fd4a8"><div class="top"><span class="num">06</span><span class="fam">VITS</span></div>
+<h3>VITS</h3><p>Fast single-speaker TTS that runs on a laptop CPU.</p><div class="chips"><span>CPU</span><span>22 kHz</span><span>★ recommended</span></div>
+<div class="cmd"><code>pip install -r requirements.txt &amp;&amp; python inference/inference.py</code><button class="copy" data-cmd="pip install -r requirements.txt &amp;&amp; python inference/inference.py" aria-label="Copy command">Copy</button></div>
+<div class="links"><a href="https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/main/models/06-vits">💻 Code</a> <a href="https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-vits">🤗 Weights</a> <a href="https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-demo-vits">▶ Demo</a></div></article>
+<article class="card" data-tags="gpu" style="--a:#ef7fb0"><div class="top"><span class="num">07</span><span class="fam">StyleTTS 2</span></div>
+<h3>StyleTTS 2</h3><p>Fine-tuned from LibriTTS; speaking style from a reference clip.</p><div class="chips"><span>expressive</span><span>1 GPU</span></div>
+<div class="cmd"><code>python bangla_infer.py bangla_final_infer.pth</code><button class="copy" data-cmd="python bangla_infer.py bangla_final_infer.pth" aria-label="Copy command">Copy</button></div>
+<div class="links"><a href="https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/main/models/07-styletts2">💻 Code</a> <a href="https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-styletts2">🤗 Weights</a></div></article>
+<article class="card" data-tags="gpu" style="--a:#ef7fb0"><div class="top"><span class="num">08</span><span class="fam">StyleTTS 2</span></div>
+<h3>Kokoro-82M</h3><p>Fine-tune Kokoro itself into a Bangla voicepack.</p><div class="chips"><span>82M params</span></div>
+<div class="cmd"><code>bash training/train.sh</code><button class="copy" data-cmd="bash training/train.sh" aria-label="Copy command">Copy</button></div>
+<div class="links"><a href="https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/main/models/08-kokoro-82m">💻 Code</a> <a href="https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-training-checkpoints">🤗 Weights</a></div></article>
+<article class="card" data-tags="research gpu" style="--a:#7eaaf0"><div class="top"><span class="num">09</span><span class="fam">Chatterbox</span></div>
+<h3>Vocabulary study</h3><p>2,530 vs 4,246 tokens, 6 initialisations. The LoRA trainer.</p><div class="chips"><span>research</span><span>LoRA</span></div>
+<div class="cmd"><code>bash /workspace/k4246/pod_setup.sh</code><button class="copy" data-cmd="bash /workspace/k4246/pod_setup.sh" aria-label="Copy command">Copy</button></div>
+<div class="links"><a href="https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/main/models/09-chatterbox-vocabulary-study">💻 Code</a> <a href="https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-training-checkpoints">🤗 Weights</a></div></article>
+<article class="card" data-tags="research gpu" style="--a:#7eaaf0"><div class="top"><span class="num">10</span><span class="fam">Chatterbox</span></div>
+<h3>Onset fine-tune</h3><p>Fixes garbled first consonants.</p><div class="chips"><span>research</span><span>LoRA</span></div>
+<div class="cmd"><code>bash /workspace/k4246/onset/run_onset.sh</code><button class="copy" data-cmd="bash /workspace/k4246/onset/run_onset.sh" aria-label="Copy command">Copy</button></div>
+<div class="links"><a href="https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/main/models/10-chatterbox-onset-finetune">💻 Code</a> <a href="https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-training-checkpoints">🤗 Weights</a></div></article>
+<article class="card" data-tags="research gpu" style="--a:#7eaaf0"><div class="top"><span class="num">11</span><span class="fam">Chatterbox</span></div>
+<h3>Hindi check</h3><p>Does the Bangla recipe transfer to Devanagari?</p><div class="chips"><span>research</span><span>cross-lingual</span></div>
+<div class="cmd"><code>bash /workspace/k4246/v4/run_lang.sh hi pilot</code><button class="copy" data-cmd="bash /workspace/k4246/v4/run_lang.sh hi pilot" aria-label="Copy command">Copy</button></div>
+<div class="links"><a href="https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/main/models/11-chatterbox-hindi-crosslingual">💻 Code</a> <a href="https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-training-checkpoints">🤗 Weights</a></div></article></div></section>
+<section id="choose"><h2>Which model should I use?</h2><p class="sub">Start from what you need; ★ marks the best starting points.</p>
+<img class="fig" src="assets/which-model.png" alt="Which model should I use? chart" loading="lazy"></section>
+<section id="map"><h2>How the repository is organised</h2><p class="sub">Code on GitHub, weights and demos on Hugging Face.</p>
+<img class="fig" src="assets/repo-map.png" alt="Repository map" loading="lazy"></section>
+</main>
+<footer><div class="wrap"><b>Emtiaz Uddin Ahmed</b> · <a href="https://emtiaz-ahmed.pages.dev">Website</a> · <a href="https://github.com/EMTIAZ-RUET">GitHub</a> · <a href="https://huggingface.co/EMTIAZZ">Hugging Face</a> · MIT licence<br>
+Please clone a voice only with the speaker's consent, and label generated audio as synthetic.</div></footer>
+<script>
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));
+  const f=b.dataset.f; document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',f!=='all'&&!c.dataset.tags.split(' ').includes(f)));
+}));
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.cmd);b.textContent='Copied';}catch(e){b.textContent='Select';}
+  setTimeout(()=>b.textContent='Copy',1400);
+}));
+document.querySelectorAll('audio').forEach(a=>a.addEventListener('play',()=>document.querySelectorAll('audio').forEach(o=>{if(o!==a)o.pause();})));
+</script>
+</body></html>

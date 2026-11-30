@@ -1,3 +1,5 @@
+<img src="header.png" alt="05 · Orpheus 3B LoRA" width="100%">
+
 # 05 · Orpheus 3B + LoRA (LLM-based TTS)
 
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-high--data-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-orpheus-3b-high-data) [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-small--data-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-orpheus-3b-small-data)

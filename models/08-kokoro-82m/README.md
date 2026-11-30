@@ -1,3 +1,5 @@
+<img src="header.png" alt="08 · Kokoro-82M (Path B)" width="100%">
+
 # 08 · Kokoro-82M (Path B: fine-tune Kokoro itself)
 
 [![base](https://img.shields.io/badge/base-Kokoro--82M-yellow?logo=huggingface)](https://huggingface.co/hexgrad/Kokoro-82M) [![checkpoints](https://img.shields.io/badge/checkpoints-kokoro--*-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-training-checkpoints)

@@ -1,3 +1,5 @@
+<img src="header.png" alt="07 · StyleTTS 2 (Path A)" width="100%">
+
 # 07 · StyleTTS 2 (Path A: fine-tune StyleTTS 2 directly)
 
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-styletts2-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-styletts2)

@@ -1,3 +1,5 @@
+<img src="header.png" alt="11 · Chatterbox Hindi (cross-lingual)" width="100%">
+
 # 11 · Chatterbox Hindi cross-lingual check
 
 [![checkpoints](https://img.shields.io/badge/checkpoints-ml--hi--char-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-training-checkpoints)

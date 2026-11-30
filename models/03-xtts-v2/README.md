@@ -1,3 +1,5 @@
+<img src="header.png" alt="03 · XTTS v2" width="100%">
+
 # 03 · XTTS v2 (voice cloning)
 
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-xtts--v2-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-xtts-v2) [![checkpoints](https://img.shields.io/badge/checkpoints-5%20steps-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-xtts-v2-checkpoints) [![demo](https://img.shields.io/badge/demo-try%20it-blue)](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-demo-xtts)

@@ -2,6 +2,8 @@
 
 | Folder | Contents |
 |---|---|
+| [`index.html`](index.html) | the project page (GitHub Pages): https://emtiaz-ruet.github.io/bangladeshi-bangla-tts-finetuning/ |
+| [`assets/`](assets/) | README and project-page images |
 | [`audio-comparisons/`](audio-comparisons/) | before/after samples of the VITS fine-tune |
 | [`research/01-research-and-environment-setup/`](research/01-research-and-environment-setup/) | model choice (VITS vs XTTS), architecture analysis, environment |
 | [`research/02-data-research-and-acquisition/`](research/02-data-research-and-acquisition/) | dataset collection, quality assessment, accent notes |

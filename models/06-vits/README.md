@@ -1,3 +1,5 @@
+<img src="header.png" alt="06 · VITS" width="100%">
+
 # 06 · VITS (fast, runs on CPU)
 
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-vits-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-vits) [![demo](https://img.shields.io/badge/demo-try%20it-blue)](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-demo-vits) [![downloads](https://img.shields.io/badge/downloads-420%20/%20month-brightgreen)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-vits)

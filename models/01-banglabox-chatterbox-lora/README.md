@@ -1,3 +1,5 @@
+<img src="header.png" alt="01 · BanglaBox: Chatterbox + LoRA" width="100%">
+
 # 01 · BanglaBox: Chatterbox + LoRA (paper model)
 
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-model%20+%20code-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/banglabox-bangladeshi-bangla-tts) [![paper](https://img.shields.io/badge/paper-arXiv%202610.09211-b31b1b?logo=arxiv)](https://arxiv.org/abs/2610.09211) [![demo](https://img.shields.io/badge/demo-try%20it-blue)](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-demo-chatterbox) [![corpus](https://img.shields.io/badge/corpus-300,782%20clips-green)](https://huggingface.co/datasets/EMTIAZZ/banglabox-bangladeshi-bangla-corpus)

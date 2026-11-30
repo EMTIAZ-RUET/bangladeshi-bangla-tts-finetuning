@@ -1,3 +1,5 @@
+<img src="header.png" alt="09 · Chatterbox vocabulary study" width="100%">
+
 # 09 · Chatterbox vocabulary study (LoRA trainer)
 
 [![checkpoints](https://img.shields.io/badge/checkpoints-v2%20/%20v3%20runs-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-training-checkpoints)

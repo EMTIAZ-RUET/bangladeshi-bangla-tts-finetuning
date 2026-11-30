@@ -2,9 +2,9 @@
 
 <a href="https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub"><img src="docs/assets/banner.png" alt="Bangladeshi Bangla TTS: training and inference code for 11 text-to-speech pipelines, from a CPU-friendly VITS to zero-shot voice cloning" width="100%"></a>
 
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-hub-yellow?logo=huggingface)](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub) [![paper](https://img.shields.io/badge/paper-BanglaBox-b31b1b?logo=arxiv)](https://arxiv.org/abs/2610.09211) [![models](https://img.shields.io/badge/models-9%20released-blue)](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-models-6b0d97175c1b5c9c938d15aa) [![datasets](https://img.shields.io/badge/datasets-300K+%20clips-green)](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-datasets-6b0d9718e2c810a7026a8450) [![demos](https://img.shields.io/badge/demos-4%20live-orange)](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-demos-6b0d9718c36da65b88947689) [![license](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning?style=social)](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/stargazers) [![GitHub forks](https://img.shields.io/github/forks/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning?style=social)](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/network/members)
+[![project page](https://img.shields.io/badge/project%20page-listen-ff69b4?logo=githubpages)](https://emtiaz-ruet.github.io/bangladeshi-bangla-tts-finetuning/) [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-hub-yellow?logo=huggingface)](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub) [![paper](https://img.shields.io/badge/paper-BanglaBox-b31b1b?logo=arxiv)](https://arxiv.org/abs/2610.09211) [![models](https://img.shields.io/badge/models-9%20released-blue)](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-models-6b0d97175c1b5c9c938d15aa) [![datasets](https://img.shields.io/badge/datasets-300K+%20clips-green)](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-datasets-6b0d9718e2c810a7026a8450) [![demos](https://img.shields.io/badge/demos-4%20live-orange)](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-demos-6b0d9718c36da65b88947689) [![license](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning?style=social)](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/stargazers) [![GitHub forks](https://img.shields.io/github/forks/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning?style=social)](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/network/members)
 
-[**🏠 Hub & samples**](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub) · [**🧭 Which model?**](#-which-model-should-i-use) · [**🧩 All pipelines**](#-all-11-pipelines) · [**⚡ Quick start**](#-quick-start) · [**📦 Datasets**](#-datasets) · [**🎧 Before / after**](#-before--after-fine-tuning) · [**⭐ Star history**](#-star-history)
+[**🔊 Listen in your browser**](https://emtiaz-ruet.github.io/bangladeshi-bangla-tts-finetuning/) · [**🏠 Hub & samples**](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub) · [**🧭 Which model?**](#-which-model-should-i-use) · [**🧩 All pipelines**](#-all-11-pipelines) · [**⚡ Quick start**](#-quick-start) · [**📦 Datasets**](#-datasets) · [**🎧 Before / after**](#-before--after-fine-tuning) · [**⭐ Star history**](#-star-history)
 
 </div>
 
@@ -35,7 +35,7 @@ flowchart TD
 
 | I want to… | Go to |
 |---|---|
-| hear the models before installing anything | [🏠 Hugging Face hub](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub) · [demos](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-demos-6b0d9718c36da65b88947689) |
+| hear the models before installing anything | [🔊 project page](https://emtiaz-ruet.github.io/bangladeshi-bangla-tts-finetuning/) · [🏠 Hugging Face hub](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub) · [demos](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-demos-6b0d9718c36da65b88947689) |
 | clone a voice in Bangla, best quality | [01 · BanglaBox](models/01-banglabox-chatterbox-lora/) |
 | run TTS on a laptop CPU | [06 · VITS](models/06-vits/) |
 | train my own model on my data | pick a folder below; each has a **🏋️ Train it yourself** section |
@@ -109,6 +109,8 @@ Data cleaning and normalisation scripts: [`data/preprocessing/`](data/preprocess
 
 ## 🎧 Before / after fine-tuning
 
+> 🔊 **[Play every sample in your browser on the project page](https://emtiaz-ruet.github.io/bangladeshi-bangla-tts-finetuning/#listen)**. GitHub cannot play audio inside a README.
+
 The VITS model before and after fine-tuning on Bangladeshi Bangla ([all files](docs/audio-comparisons/)):
 
 | Problem | Sentence | Base | Fine-tuned |
@@ -131,7 +133,11 @@ More samples, including zero-shot voice cloning, are on the [🏠 hub](https://h
 - **Every Python file compiles** and every internal link resolves (checked before each release).
 - **The original layout** of this repository is kept at tag [`v1-original-layout`](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/v1-original-layout).
 
-<details><summary><b>🗺️ Repository map</b></summary>
+## 🗺️ How the repository is organised
+
+<p align="center"><img src="docs/assets/repo-map.png" alt="Repository map: GitHub folders (models, data, app, docs, scripts) lead to 11 pipelines grouped by model family (Chatterbox, Coqui, LLM, VITS, StyleTTS 2), which link to Hugging Face models, datasets, demos and the BanglaBox paper." width="100%"></p>
+
+<details><summary><b>Text version</b></summary>
 
 ```
 ├── models/            11 training + inference pipelines (see table above)
