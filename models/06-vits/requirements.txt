@@ -1,0 +1,9 @@
+torch>=1.9.0
+torchaudio>=0.9.0
+TTS>=0.22.0
+soundfile>=0.12.1
+numpy>=1.21.0
+huggingface-hub>=0.16.0
+bangla>=0.0.2
+bnnumerizer>=0.0.2
+bnunicodenormalizer>=0.0.7

@@ -1,0 +1,17 @@
+accelerate==1.14.0
+conformer==0.3.2
+diffusers==0.29.0
+einops==0.8.2
+librosa==0.11.0
+numpy==2.1.2
+omegaconf==2.3.1
+peft==0.17.1
+s3tokenizer==0.3.0
+safetensors==0.5.3
+soundfile==0.13.1
+tokenizers==0.20.3
+torch==2.6.0
+torchaudio==2.6.0
+transformers==4.46.3
+bnnumerizer
+bnunicodenormalizer

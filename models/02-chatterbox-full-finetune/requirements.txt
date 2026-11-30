@@ -1,0 +1,3 @@
+modal>=0.62
+huggingface_hub>=0.23
+# training dependencies are installed inside the Modal image (see the scripts)

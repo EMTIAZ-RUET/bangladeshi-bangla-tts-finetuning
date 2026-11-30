@@ -1,0 +1,7 @@
+torch==2.6.0
+torchaudio==2.6.0
+peft==0.17.1
+transformers==4.46.3
+safetensors
+soundfile
+librosa

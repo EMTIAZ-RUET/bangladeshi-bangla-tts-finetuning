@@ -1,0 +1,8 @@
+torch
+torchaudio
+transformers
+peft
+snac
+soundfile
+huggingface_hub
+modal>=0.62   # training only

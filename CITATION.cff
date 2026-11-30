@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code or the BanglaBox model, please cite the paper."
+title: "Bangladeshi Bangla TTS: training and inference code"
+authors:
+  - family-names: Ahmed
+    given-names: Emtiaz Uddin
+repository-code: "https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning"
+license: MIT
+preferred-citation:
+  type: article
+  title: "BanglaBox: A Phonetically-Balanced Corpus and Data-Efficient Foundation-Model Adaptation for Bangla Text-to-Speech with Zero-Shot Voice Cloning"
+  authors:
+    - family-names: Ahmed
+      given-names: Emtiaz Uddin
+    - family-names: Mahmud
+      given-names: Araf
+    - family-names: Hossain
+      given-names: Sajib
+    - family-names: Tamiti
+      given-names: Tarikul Islam
+    - family-names: Dipto
+      given-names: Sajid Fardin
+    - family-names: Barua
+      given-names: Anomadarshi
+  journal: "arXiv preprint arXiv:2610.09211"
+  year: 2026
+  url: "https://arxiv.org/abs/2610.09211"

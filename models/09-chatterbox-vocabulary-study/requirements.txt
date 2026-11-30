@@ -1,0 +1,10 @@
+torch==2.6.0
+torchaudio==2.6.0
+peft==0.17.1
+transformers==4.46.3
+tokenizers==0.20.3
+safetensors
+soundfile
+librosa
+huggingface_hub
+# engine: https://github.com/gokhaneraslan/chatterbox-finetuning (cloned by pod_setup.sh)

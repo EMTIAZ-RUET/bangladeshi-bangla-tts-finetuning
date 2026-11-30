@@ -1,195 +1,162 @@
-# Bangladeshi Bangla TTS Fine-Tuning Project
+<div align="center">
 
-### 🔊 **Problems Solved by Fine-Tuning - Audio Evidence**
+# 🎙️ Bangladeshi Bangla TTS
 
-Our fine-tuning process has successfully addressed critical issues in Bangladeshi Bangla TTS. Compare the remarkable improvements in our side-by-side examples:
+**Training and inference code for 11 Bangla text-to-speech pipelines, from a CPU-friendly VITS to zero-shot voice cloning.**<br>
+Every folder links to its released weights on Hugging Face.
 
-| Problem & Example Text | Base Model | Fine-tuned Model |
-|----------------------|-------------|------------------|
-| **1. 🗣️ Pronunciation Accuracy** <br> *অনুমোদিতভাবে ছুটি নেওয়া শৃঙ্খলাভঙ্গ হিসেবে গণ্য হয় এবং এধরনের আচরণের জন্য প্রশাসনিক ব্যবস্থা নেওয়া হতে পারে।* | 🔴 Poor pronunciation of complex Bangla words <br> 🔊 [Listen to Base Model](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/Proble%20resolved%20by%20finetuning/Pronounciation/base_model.mp3) | ✅ Clear, accurate pronunciation <br> 🔊 [Listen to Fine-tuned Model](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/Proble%20resolved%20by%20finetuning/Pronounciation/fine_tuned.mp3) |
-| **2. ❓ Statement vs Question Tone** <br> *তোমার জীবনের এমন একটি ঘটনা কি আছে যা তোমার চিন্তাধারা, বিশ্বাস বা ভবিষ্যৎ পরিকল্পনায় গভীর প্রভাব ফেলেছে?* | 🔴 Cannot distinguish question intonation <br> 🔊 [Listen to Base Model](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/Proble%20resolved%20by%20finetuning/Cannot%20distinguish%20between%20statement%20and%20question%20tone/base_model.mp3) | ✅ Perfect question tone and inflection <br> 🔊 [Listen to Fine-tuned Model](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/Proble%20resolved%20by%20finetuning/Cannot%20distinguish%20between%20statement%20and%20question%20tone/fine_tuned.mp3) |
-| **3. 💬 Domain-Specific Tone** <br> *ছুটি গ্রহণের ক্ষেত্রে প্রত্যেক কর্মীরই উচিৎ প্রতিষ্ঠানের নির্ধারিত নিয়ম অনুসরণ করা এবং পূর্বানুমতি নিয়ে আবেদন করা।* | 🔴 Robotic, formal tone <br> 🔊 [Listen to Base Model](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/Proble%20resolved%20by%20finetuning/Domain-specific%20conversational%20tone/base_model.mp3) | ✅ Natural conversational flow <br> 🔊 [Listen to Fine-tuned Model](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/Proble%20resolved%20by%20finetuning/Domain-specific%20conversational%20tone/fine_tuned.mp3) |
-| **4. 🔚 Sentence Ending** <br> *সময়কে সম্মান করো, কারণ একবার হারিয়ে গেলে তা আর কখনো ফিরে আসে না।* | 🔴 Abrupt, unnatural endings <br> 🔊 [Listen to Base Model](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/Proble%20resolved%20by%20finetuning/Sentence%20ending%20Unnatural/base_model.mp3) | ✅ Smooth, natural completion <br> 🔊 [Listen to Fine-tuned Model](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/Proble%20resolved%20by%20finetuning/Sentence%20ending%20Unnatural/fine_tuned.mp3) |
-| **5. 📊 Volume Consistency** <br> *জীবনে সফলতা অর্জন করতে হলে ধৈর্য এবং পরিশ্রমের কোনো বিকল্প নেই।* | 🔴 Inconsistent volume levels <br> 🔊 [Listen to Base Model](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/Proble%20resolved%20by%20finetuning/Sometimes%20high,%20sometimes%20low/base_model.mp3) | ✅ Stable, consistent audio <br> 🔊 [Listen to Fine-tuned Model](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/Proble%20resolved%20by%20finetuning/Sometimes%20high,%20sometimes%20low/output_100_epoch.mp3) |
-| **6. ✂️ Word Cutting** <br> *আমি গতকাল বিকেলে যখন বাসা থেকে বেরিয়ে বইমেলায় যাচ্ছিলাম, তখন হঠাৎ করে আকাশ মেঘে ঢেকে যায়।* | 🔴 Words cut off mid-sentence <br> 🔊 [Listen to Base Model](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/Proble%20resolved%20by%20finetuning/Words%20cut%20off%20in%20mid-sentence/base_model.mp3) | ✅ Complete, uninterrupted speech <br> 🔊 [Listen to Fine-tuned Model](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/Proble%20resolved%20by%20finetuning/Words%20cut%20off%20in%20mid-sentence/finetuned.mp3) |
-| **7. 📖 Reading Flow** <br> *যেকোনো সিদ্ধান্ত নেওয়ার আগে, চিন্তা করো, পরামর্শ নাও, ভেবেচিন্তে পদক্ষেপ নাও, এবং ফলাফল সম্পর্কে আগে থেকেই ধারণা রাখো।* | 🔴 Choppy, disconnected reading <br> 🔊 [Listen to Base Model](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/Proble%20resolved%20by%20finetuning/continuos%20reading/base_model.mp3) | ✅ Smooth, continuous narration <br> 🔊 [Listen to Fine-tuned Model](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/Proble%20resolved%20by%20finetuning/continuos%20reading/fine_tuned.mp3) |
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-hub-yellow?logo=huggingface)](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub) [![paper](https://img.shields.io/badge/paper-BanglaBox-b31b1b?logo=arxiv)](https://arxiv.org/abs/2610.09211) [![models](https://img.shields.io/badge/models-9%20released-blue)](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-models-6b0d97175c1b5c9c938d15aa) [![datasets](https://img.shields.io/badge/datasets-300K+%20clips-green)](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-datasets-6b0d9718e2c810a7026a8450) [![demos](https://img.shields.io/badge/demos-4%20live-orange)](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-demos-6b0d9718c36da65b88947689) [![license](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
-### 🏆 **Transformation Summary**
+[**🏠 Hub & samples**](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub) · [**🧭 Which model?**](#-which-model-should-i-use) · [**🧩 All pipelines**](#-all-11-pipelines) · [**⚡ Quick start**](#-quick-start) · [**📦 Datasets**](#-datasets) · [**🎧 Before / after**](#-before--after-fine-tuning)
 
-| Aspect | Base Model | Fine-tuned Model | Improvement |
-|--------|------------|------------------|-------------|
-| **Pronunciation** | ❌ Poor | ✅ Excellent | **🚀 Dramatic** |
-| **Tone Recognition** | ❌ None | ✅ Perfect | **🚀 Complete** |
-| **Naturalness** | ❌ Robotic | ✅ Human-like | **🚀 Revolutionary** |
-| **Consistency** | ❌ Variable | ✅ Stable | **🚀 Professional** |
-| **Flow** | ❌ Choppy | ✅ Smooth | **🚀 Outstanding** |
+</div>
 
 ---
 
-## 🚨 **IMPORTANT: Please Listen to the Audio Samples!** 🚨
+## 🧭 Which model should I use?
 
-> ### 🎧 **The real magic happens when you LISTEN** 🎧
-> 
-> **Don't just read about the improvements - HEAR them!**  
-> Each audio comparison above demonstrates the remarkable transformation achieved through our fine-tuning process.  
-> 
-> **🎵 Click the "▶️ PLAY AUDIO" links** to experience the dramatic difference between:  
-> ❌ **Base Model** (problematic, robotic speech)  
-> ✅ **Fine-tuned Model** (natural, human-like speech)  
-> 
-> **Direct audio streaming** - each link opens the MP3 file instantly in your browser!  
-> **This is what makes our project special** - the audible proof of transformation!
-
----
-
-## 🎯 Project Overview
-
-This project demonstrates the revolutionary power of fine-tuning TTS models specifically for Bangladeshi Bangla pronunciation and accent. Through systematic fine-tuning, we've transformed a basic, problematic TTS model into a highly sophisticated system that captures the nuances of Bangladeshi phonetic characteristics, creating natural-sounding speech that rivals human narration.
-
-## 📁 Project Structure
-
-```
-bangladeshi-bangla-tts-finetuning/
-├── 01-Research & Environment Setup/      # Research and setup phase
-│   ├── 01-model-selection/              # TTS model analysis and selection
-│   ├── 02-architecture-analysis/        # VITS vs XTTS architecture studies
-│   └── 03-finetuning-environment/       # Environment configuration
-├── 02-Data Research & Acquisition/      # Data collection phase
-│   ├── 01-dataset-collection/           # Dataset organization
-│   ├── 02-quality-assessment/           # Quality validation
-│   └── 03-accent-investigation/         # Bangla accent theoretical analysis
-├── 03-Data Pipeline Development/        # Data processing phase
-│   └── data-preprocessing/              # Audio and text preprocessing
-├── 04-Finetuning Strategy & Experiments/ # Training phase
-│   ├── 01-finetuning-pipeline-vits/    # VITS model training setup
-│   ├── 02-finetuning-pipeline-xtts/    # XTTS model training setup
-│   ├── 03-finetuning-process/          # Execution and monitoring
-│   ├── 04-result-analysis/             # Performance analysis
-│   └── 05-finetuned-logs/              # Training logs and results
-├── 05-Optimization/                     # Optimization phase
-│   ├── 01-quantization/                # Model quantization
-│   ├── 02-pruning/                     # Model pruning
-│   ├── 03-caching-streaming/           # Optimization strategies
-│   └── 04-batching-padding/            # Performance tuning
-├── 06-Deployment/                       # Deployment phase
-│   └── deployment-planning/             # AWS deployment strategy
-├── text-to-speech-app/                 # 🎤 Complete TTS Application
-│   ├── backend/                        # FastAPI backend with VITS model
-│   │   ├── models/                     # Fine-tuned model files (excluded)
-│   │   ├── utils/                      # TTS processing utilities
-│   │   ├── Dockerfile                  # Backend containerization
-│   │   └── main.py                     # FastAPI application
-│   ├── frontend/                       # React frontend application
-│   │   ├── src/                        # React components and logic
-│   │   ├── Dockerfile                  # Frontend containerization
-│   │   └── package.json                # Node.js dependencies
-│   ├── docker-compose.yml              # Multi-container orchestration
-│   └── README.md                       # Application-specific documentation
-└── Proble resolved by finetuning/      # 🔊 Audio evidence showcase
-    ├── Cannot distinguish between statement and question tone/
-    ├── Domain-specific conversational tone/
-    ├── Pronounciation/
-    ├── Sentence ending Unnatural/
-    ├── Sometimes high, sometimes low/
-    ├── Words cut off in mid-sentence/
-    └── continuos reading/
+```mermaid
+flowchart TD
+  Q{What do you need?} -->|clone any voice| C{GPU available?}
+  Q -->|fast, one voice, CPU| V[06 · VITS]
+  Q -->|expressive / emotion tags| O[05 · Orpheus 3B]
+  Q -->|research on tokenizers| R[09 · 10 · 11 research]
+  C -->|yes, best quality| B[01 · BanglaBox]
+  C -->|yes, Coqui stack| X[03 · XTTS v2]
+  C -->|yes, full fine-tune| F[02 · Chatterbox 888k]
+  click B "https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/main/models/01-banglabox-chatterbox-lora"
+  click V "https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/main/models/06-vits"
+  click O "https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/main/models/05-orpheus-3b-lora"
+  click X "https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/main/models/03-xtts-v2"
+  click F "https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/main/models/02-chatterbox-full-finetune"
 ```
 
-## 🚀 Getting Started
+| I want to… | Go to |
+|---|---|
+| hear the models before installing anything | [🏠 Hugging Face hub](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub) · [demos](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-demos-6b0d9718c36da65b88947689) |
+| clone a voice in Bangla, best quality | [01 · BanglaBox](models/01-banglabox-chatterbox-lora/) |
+| run TTS on a laptop CPU | [06 · VITS](models/06-vits/) |
+| train my own model on my data | pick a folder below; each has a **🏋️ Train it yourself** section |
+| reproduce the BanglaBox paper | [01](models/01-banglabox-chatterbox-lora/) + [09](models/09-chatterbox-vocabulary-study/) + the [eval set](https://huggingface.co/datasets/EMTIAZZ/banglabox-bangladeshi-bangla-eval) |
 
-### Setup
+## 🧩 All 11 pipelines
 
-1. **Clone the repository:**
+| # | Pipeline | Type | Weights on 🤗 | Demo | Trains on | Status |
+|---|---|---|---|---|---|---|
+| 01 | [**BanglaBox: Chatterbox + LoRA**](models/01-banglabox-chatterbox-lora/) | Voice cloning | [model + code](https://huggingface.co/EMTIAZZ/banglabox-bangladeshi-bangla-tts) · [corpus](https://huggingface.co/datasets/EMTIAZZ/banglabox-bangladeshi-bangla-corpus) · [eval](https://huggingface.co/datasets/EMTIAZZ/banglabox-bangladeshi-bangla-eval) | [▶ demo](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-demo-chatterbox) | GPU pod / Modal | ✅ released · paper |
+| 02 | [**Chatterbox full fine-tune (888k)**](models/02-chatterbox-full-finetune/) | Voice cloning | [model](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-chatterbox-888k) | [▶ demo](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-demo-chatterbox) | Modal (H100) | ✅ released |
+| 03 | [**XTTS v2**](models/03-xtts-v2/) | Voice cloning | [model](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-xtts-v2) · [checkpoints](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-xtts-v2-checkpoints) | [▶ demo](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-demo-xtts) | Modal (H100) | ✅ released |
+| 04 | [**XTTS HiFi-GAN decoder**](models/04-xtts-hifigan-decoder/) | Vocoder | not released | — | Modal (H100) | 🧪 experimental |
+| 05 | [**Orpheus 3B LoRA**](models/05-orpheus-3b-lora/) | LLM-based TTS | [high-data](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-orpheus-3b-high-data) · [small-data](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-orpheus-3b-small-data) | [▶ demo](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-demo-orpheus) | Modal (H100) | ✅ released |
+| 06 | [**VITS**](models/06-vits/) | Fast, CPU | [model](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-vits) | [▶ demo](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-demo-vits) | Kaggle GPU | ✅ released |
+| 07 | [**StyleTTS 2 (Path A)**](models/07-styletts2/) | Expressive | [model](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-styletts2) | — | 1 GPU (fp16) | ✅ released |
+| 08 | [**Kokoro-82M (Path B)**](models/08-kokoro-82m/) | Small, fast | [intermediate checkpoints](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-training-checkpoints) | — | GPU pod | 🧪 checkpoints only |
+| 09 | [**Chatterbox vocabulary study**](models/09-chatterbox-vocabulary-study/) | Research | [v2/v3 runs](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-training-checkpoints) | — | GPU pod | 🔬 research |
+| 10 | [**Chatterbox onset fine-tune**](models/10-chatterbox-onset-finetune/) | Research | [*-onset checkpoints](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-training-checkpoints) | — | GPU pod | 🔬 research |
+| 11 | [**Chatterbox Hindi (cross-lingual)**](models/11-chatterbox-hindi-crosslingual/) | Research | [ml-hi-char](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-training-checkpoints) | — | GPU pod | 🔬 research |
+
+Each folder has the same layout:
+
+```
+models/NN-name/
+├── README.md          quick start · train it yourself · files · notes
+├── requirements.txt
+├── training/          training scripts (local, GPU pod or Modal)
+└── inference/         inference scripts
+```
+
+## ⚡ Quick start
+
+<details open><summary><b>Hear Bangla speech in 3 commands (CPU, VITS)</b></summary>
+
 ```bash
-git clone git@github.com:EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning.git
-cd bangladeshi-bangla-tts-finetuning
-```
-
-2. **Setup environment** following guidelines in `01-Research & Environment Setup/03-finetuning-environment/`
-
-3. **Install dependencies** for your use case
-
-## 🎤 Running the Text-to-Speech Application
-
-### Option 1: Local Development Setup
-
-1. **Navigate to the TTS app directory:**
-```bash
-cd text-to-speech-app
-```
-
-2. **Backend Setup:**
-```bash
-cd backend
+git clone https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning.git && cd bangladeshi-bangla-tts-finetuning/models/06-vits
 pip install -r requirements.txt
-python main.py
+python inference/inference.py
 ```
+</details>
 
-3. **Frontend Setup (in a new terminal):**
+<details><summary><b>Clone a voice (GPU, BanglaBox)</b></summary>
+
 ```bash
-cd text-to-speech-app/frontend
-npm install
-npm run dev
+python scripts/download_model.py banglabox --out banglabox
+# then follow models/01-banglabox-chatterbox-lora/README.md (3 symlinks + infer.py)
 ```
+</details>
 
-4. **Access the application:**
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:8000
+<details><summary><b>Download any model by its short name</b></summary>
 
-### Option 2: Docker Deployment (Recommended)
-
-⚠️ **IMPORTANT STARTUP TIME NOTICE** ⚠️
-> **The Docker deployment will take 15+ minutes to start** due to:
-> - Large model downloads from Hugging Face Hub
-> - Model loading and initialization
-> - Container setup and dependency installation
-> 
-> **Please be patient during the first startup!**
-
-1. **Navigate to the TTS app directory:**
 ```bash
-cd text-to-speech-app
+pip install -U huggingface_hub
+python scripts/download_model.py --list
+python scripts/download_model.py xtts --out xtts-bangla
+```
+</details>
+
+## 📦 Datasets
+
+| Dataset | Size | Use |
+|---|---|---|
+| [BanglaBox corpus](https://huggingface.co/datasets/EMTIAZZ/banglabox-bangladeshi-bangla-corpus) | 300,782 clips · 47.8 GB · 7 domains | multi-speaker TTS, voice cloning |
+| [Single-speaker set](https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-part01) | 123,970 clips in 35 parts · 22 kHz | single-speaker TTS (VITS, XTTS) |
+| [Speakers](https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-speakers) | 58,474 clips · 9 speakers · gated | research only |
+| [60-voice set](https://huggingface.co/datasets/EMTIAZZ/bangladeshi-bangla-tts-dataset-60voice) | 45,540 synthetic clips · 60 voices | multi-voice experiments |
+| [BanglaBox eval set](https://huggingface.co/datasets/EMTIAZZ/banglabox-bangladeshi-bangla-eval) | test sentences, audio, scores, scripts | evaluation |
+
+Data cleaning and normalisation scripts: [`data/preprocessing/`](data/preprocessing/).
+
+## 🎧 Before / after fine-tuning
+
+The VITS model before and after fine-tuning on Bangladeshi Bangla ([all files](docs/audio-comparisons/)):
+
+| Problem | Sentence | Base | Fine-tuned |
+|---|---|---|---|
+| 1. Pronunciation | অনুমোদিতভাবে ছুটি নেওয়া শৃঙ্খলাভঙ্গ হিসেবে গণ্য হয়… | [🔊 base](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/docs/audio-comparisons/01-pronunciation/base_model.mp3) | [🔊 fine-tuned](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/docs/audio-comparisons/01-pronunciation/fine_tuned.mp3) |
+| 2. Statement vs question tone | তোমার জীবনের এমন একটি ঘটনা কি আছে…? | [🔊 base](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/docs/audio-comparisons/02-question-tone/base_model.mp3) | [🔊 fine-tuned](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/docs/audio-comparisons/02-question-tone/fine_tuned.mp3) |
+| 3. Conversational tone | ছুটি গ্রহণের ক্ষেত্রে প্রত্যেক কর্মীরই উচিৎ… | [🔊 base](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/docs/audio-comparisons/03-conversational-tone/base_model.mp3) | [🔊 fine-tuned](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/docs/audio-comparisons/03-conversational-tone/fine_tuned.mp3) |
+| 4. Sentence endings | সময়কে সম্মান করো, কারণ একবার হারিয়ে গেলে… | [🔊 base](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/docs/audio-comparisons/04-sentence-endings/base_model.mp3) | [🔊 fine-tuned](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/docs/audio-comparisons/04-sentence-endings/fine_tuned.mp3) |
+| 5. Volume consistency | জীবনে সফলতা অর্জন করতে হলে ধৈর্য… | [🔊 base](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/docs/audio-comparisons/05-volume-consistency/base_model.mp3) | [🔊 fine-tuned](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/docs/audio-comparisons/05-volume-consistency/output_100_epoch.mp3) |
+| 6. Words cut off | আমি গতকাল বিকেলে যখন বাসা থেকে বেরিয়ে… | [🔊 base](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/docs/audio-comparisons/06-word-cutting/base_model.mp3) | [🔊 fine-tuned](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/docs/audio-comparisons/06-word-cutting/finetuned.mp3) |
+| 7. Continuous reading | যেকোনো সিদ্ধান্ত নেওয়ার আগে, চিন্তা করো… | [🔊 base](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/docs/audio-comparisons/07-continuous-reading/base_model.mp3) | [🔊 fine-tuned](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/raw/main/docs/audio-comparisons/07-continuous-reading/fine_tuned.mp3) |
+
+More samples, including zero-shot voice cloning, are on the [🏠 hub](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub).
+
+## 🔁 Built to be reproduced
+
+- **Weights are versioned on Hugging Face**, with verified checkpoint labels (step, epoch, loss) and a
+  `MANIFEST.json` of SHA-256 checksums in every main model repo.
+- **Pinned dependencies** where they matter (Chatterbox runs: torch 2.6.0, peft 0.17.1, transformers 4.46.3).
+- **Every Python file compiles** and every internal link resolves (checked before each release).
+- **The original layout** of this repository is kept at tag [`v1-original-layout`](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/v1-original-layout).
+
+<details><summary><b>🗺️ Repository map</b></summary>
+
+```
+├── models/            11 training + inference pipelines (see table above)
+├── data/              data cleaning, normalisation, quality checks
+├── app/               FastAPI + web front end for the VITS model
+├── docs/
+│   ├── audio-comparisons/   before/after samples
+│   └── research/            model choice, data, experiments, optimisation, deployment notes
+└── scripts/           download_model.py
+```
+</details>
+
+## 📄 Citation
+
+```bibtex
+@article{ahmed2026banglabox,
+  title   = {BanglaBox: A Phonetically-Balanced Corpus and Data-Efficient Foundation-Model Adaptation for Bangla Text-to-Speech with Zero-Shot Voice Cloning},
+  author  = {Ahmed, Emtiaz Uddin and Mahmud, Araf and Hossain, Sajib and Tamiti, Tarikul Islam and Dipto, Sajid Fardin and Barua, Anomadarshi},
+  journal = {arXiv preprint arXiv:2610.09211},
+  year    = {2026}
+}
 ```
 
-2. **Start with Docker Compose:**
-```bash
-docker-compose up --build
-```
+> **Responsible use.** Clone a voice only with the speaker's consent, never impersonate real people, and label generated audio as synthetic.
 
-3. **Monitor the startup process:**
-```bash
-# Watch the logs to see download progress
-docker-compose logs -f backend
-```
+## 👤 Author
 
-4. **Access the application (after startup completes):**
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:8000
+**Emtiaz Uddin Ahmed**, Machine Learning Engineer, Dhaka · [Website](https://emtiaz-ahmed.pages.dev) · [Hugging Face](https://huggingface.co/EMTIAZZ) · [Google Scholar](https://scholar.google.com/citations?user=VrW9A5EAAAAJ) · [LinkedIn](https://linkedin.com/in/emtiazuddinahmed) · emtiaz4546@gmail.com
 
-### Docker Startup Process
-
-The Docker deployment follows these steps:
-1. **Container Building** (2-3 minutes)
-2. **Model Download** (10-12 minutes) - Downloads fine-tuned VITS model
-3. **Model Loading** (2-3 minutes) - Loads model into memory
-4. **Service Ready** - Application becomes available
-
-## 🎯 Key Features
-
-- **Accent Accuracy:** Authentic Bangladeshi Bangla pronunciation
-- **Quality Enhancement:** Natural and fluent speech synthesis
-- **Performance Optimization:** Efficient model deployment
-- **Comprehensive Evaluation:** Thorough quality assessment
-
-
-## 📞 Contact
-
-For questions or collaboration:
-- **Email**: emtiaz4546@gmail.com
-- **Phone**: +880 1765786548
-- **GitHub Issues**: For technical problems
-- **GitHub Discussions**: For general questions
-
----
-
-_Note: The power of this project lies in its audio samples - make sure to listen to the comparisons above to experience the transformation!_
+⭐ If this helps your work, a star helps others find it.

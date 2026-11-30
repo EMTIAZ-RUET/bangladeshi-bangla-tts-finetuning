@@ -1,0 +1,6 @@
+TTS==0.22.0
+torch
+torchaudio
+soundfile
+huggingface_hub
+modal>=0.62   # training only

@@ -1,0 +1,6 @@
+phonemizer
+munch
+soundfile
+librosa
+accelerate
+# plus StyleTTS2/requirements.txt from styletts2_repo.tgz on Hugging Face

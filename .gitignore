@@ -168,7 +168,7 @@ mlartifacts/
 *.zip
 *.rar
 *.7z
-data/
+# (data/ holds preprocessing code; datasets live on Hugging Face)
 datasets/
 raw_data/
 processed_data/
@@ -253,7 +253,7 @@ outputs/
 results/
 checkpoints/
 saved_models/
-models/
+# (models/ holds code; weights are ignored by file extension below)
 
 # Audio samples and demos
 samples/
@@ -291,3 +291,22 @@ inference_outputs/
 # *.mp3 filter=lfs diff=lfs merge=lfs -text
 # *.pt filter=lfs diff=lfs merge=lfs -text
 # *.pth filter=lfs diff=lfs merge=lfs -text
+# --- model weights, data and outputs never belong in git ---
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.bin
+*.tar
+*.tgz
+*.tar.gz
+*.parquet
+/wavs/
+**/MyTTSDataset/
+**/chatterbox_output/
+**/pretrained_models/
+output*.wav
+.env
+.env.*
+!.env.example
+.DS_Store
