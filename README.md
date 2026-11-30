@@ -2,9 +2,9 @@
 
 <a href="https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub"><img src="docs/assets/banner.png" alt="Bangladeshi Bangla TTS: training and inference code for 11 text-to-speech pipelines, from a CPU-friendly VITS to zero-shot voice cloning" width="100%"></a>
 
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-hub-yellow?logo=huggingface)](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub) [![paper](https://img.shields.io/badge/paper-BanglaBox-b31b1b?logo=arxiv)](https://arxiv.org/abs/2610.09211) [![models](https://img.shields.io/badge/models-9%20released-blue)](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-models-6b0d97175c1b5c9c938d15aa) [![datasets](https://img.shields.io/badge/datasets-300K+%20clips-green)](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-datasets-6b0d9718e2c810a7026a8450) [![demos](https://img.shields.io/badge/demos-4%20live-orange)](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-demos-6b0d9718c36da65b88947689) [![license](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-hub-yellow?logo=huggingface)](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub) [![paper](https://img.shields.io/badge/paper-BanglaBox-b31b1b?logo=arxiv)](https://arxiv.org/abs/2610.09211) [![models](https://img.shields.io/badge/models-9%20released-blue)](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-models-6b0d97175c1b5c9c938d15aa) [![datasets](https://img.shields.io/badge/datasets-300K+%20clips-green)](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-datasets-6b0d9718e2c810a7026a8450) [![demos](https://img.shields.io/badge/demos-4%20live-orange)](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-demos-6b0d9718c36da65b88947689) [![license](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning?style=social)](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/stargazers) [![GitHub forks](https://img.shields.io/github/forks/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning?style=social)](https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/network/members)
 
-[**🏠 Hub & samples**](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub) · [**🧭 Which model?**](#-which-model-should-i-use) · [**🧩 All pipelines**](#-all-11-pipelines) · [**⚡ Quick start**](#-quick-start) · [**📦 Datasets**](#-datasets) · [**🎧 Before / after**](#-before--after-fine-tuning)
+[**🏠 Hub & samples**](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub) · [**🧭 Which model?**](#-which-model-should-i-use) · [**🧩 All pipelines**](#-all-11-pipelines) · [**⚡ Quick start**](#-quick-start) · [**📦 Datasets**](#-datasets) · [**🎧 Before / after**](#-before--after-fine-tuning) · [**⭐ Star history**](#-star-history)
 
 </div>
 
@@ -143,6 +143,16 @@ More samples, including zero-shot voice cloning, are on the [🏠 hub](https://h
 └── scripts/           download_model.py
 ```
 </details>
+
+## ⭐ Star history
+
+<a href="https://star-history.com/#EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=emtiaz-ruet/bangladeshi-bangla-tts-finetuning&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=emtiaz-ruet/bangladeshi-bangla-tts-finetuning&type=Date">
+    <img alt="Star history of EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning" src="https://api.star-history.com/svg?repos=emtiaz-ruet/bangladeshi-bangla-tts-finetuning&type=Date" width="100%">
+  </picture>
+</a>
 
 ## 📄 Citation
 
