@@ -175,6 +175,6 @@ More samples, including zero-shot voice cloning, are on the [🏠 hub](https://h
 
 ## 👤 Author
 
-**Emtiaz Uddin Ahmed**, Machine Learning Engineer, Dhaka · [Website](https://emtiaz-ahmed.pages.dev) · [Hugging Face](https://huggingface.co/EMTIAZZ) · [Google Scholar](https://scholar.google.com/citations?user=VrW9A5EAAAAJ) · [LinkedIn](https://linkedin.com/in/emtiazuddinahmed) · emtiaz4546@gmail.com
+**Emtiaz Uddin Ahmed**, Machine Learning Engineer, Dhaka · [Hugging Face](https://huggingface.co/EMTIAZZ) · [Google Scholar](https://scholar.google.com/citations?user=VrW9A5EAAAAJ) · [LinkedIn](https://linkedin.com/in/emtiazuddinahmed) · emtiaz4546@gmail.com
 
 ⭐ If this helps your work, a star helps others find it.
