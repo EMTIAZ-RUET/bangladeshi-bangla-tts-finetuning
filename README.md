@@ -1,9 +1,6 @@
 <div align="center">
 
-# 🎙️ Bangladeshi Bangla TTS
-
-**Training and inference code for 11 Bangla text-to-speech pipelines, from a CPU-friendly VITS to zero-shot voice cloning.**<br>
-Every folder links to its released weights on Hugging Face.
+<a href="https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub"><img src="docs/assets/banner.png" alt="Bangladeshi Bangla TTS: training and inference code for 11 text-to-speech pipelines, from a CPU-friendly VITS to zero-shot voice cloning" width="100%"></a>
 
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-hub-yellow?logo=huggingface)](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-hub) [![paper](https://img.shields.io/badge/paper-BanglaBox-b31b1b?logo=arxiv)](https://arxiv.org/abs/2610.09211) [![models](https://img.shields.io/badge/models-9%20released-blue)](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-models-6b0d97175c1b5c9c938d15aa) [![datasets](https://img.shields.io/badge/datasets-300K+%20clips-green)](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-datasets-6b0d9718e2c810a7026a8450) [![demos](https://img.shields.io/badge/demos-4%20live-orange)](https://huggingface.co/collections/EMTIAZZ/bangladeshi-bangla-tts-demos-6b0d9718c36da65b88947689) [![license](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
@@ -14,6 +11,10 @@ Every folder links to its released weights on Hugging Face.
 ---
 
 ## 🧭 Which model should I use?
+
+<p align="center"><a href="#-all-11-pipelines"><img src="docs/assets/which-model.png" alt="Which model should I use? Clone any voice: 01 BanglaBox (recommended), 03 XTTS v2, 02 Chatterbox 888k. Fast, one voice on CPU: 06 VITS (recommended). Expressive speech with emotion tags: 05 Orpheus 3B. Small and stylish: 07 StyleTTS 2, 08 Kokoro-82M. Research: 09 vocabulary study, 10 onset fine-tune, 11 Hindi check." width="100%"></a></p>
+
+<details><summary>Text version (flowchart)</summary>
 
 ```mermaid
 flowchart TD
@@ -30,6 +31,7 @@ flowchart TD
   click X "https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/main/models/03-xtts-v2"
   click F "https://github.com/EMTIAZ-RUET/bangladeshi-bangla-tts-finetuning/tree/main/models/02-chatterbox-full-finetune"
 ```
+</details>
 
 | I want to… | Go to |
 |---|---|
