@@ -2,7 +2,7 @@
 
 # 03 · XTTS v2 (voice cloning)
 
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-xtts--v2-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-xtts-v2) [![checkpoints](https://img.shields.io/badge/checkpoints-5%20steps-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-xtts-v2-checkpoints) [![demo](https://img.shields.io/badge/demo-try%20it-blue)](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-demo-xtts)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-xtts--v2-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-xtts-v2) [![checkpoints](https://img.shields.io/badge/checkpoints-5%20steps-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-xtts-v2-checkpoints) [![demo](https://img.shields.io/badge/demo-try%20it-blue)](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-demo-xtts) [![Hugging Face downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Femtiazz-hf-stats.pages.dev%2Fapi%2Fdownloads%3Frepo%3Dmodels%2FEMTIAZZ%2Fbangladeshi-bangla-tts-xtts-v2%2Cmodels%2FEMTIAZZ%2Fbangladeshi-bangla-tts-xtts-v2-checkpoints)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-xtts-v2)
 
 Coqui XTTS v2 fine-tuned for Bangla: give it 6–12 seconds of reference audio and it speaks Bangla in that voice.
 

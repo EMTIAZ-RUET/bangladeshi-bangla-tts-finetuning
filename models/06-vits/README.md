@@ -2,7 +2,7 @@
 
 # 06 · VITS (fast, runs on CPU)
 
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-vits-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-vits) [![demo](https://img.shields.io/badge/demo-try%20it-blue)](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-demo-vits) [![downloads](https://img.shields.io/badge/downloads-420%20/%20month-brightgreen)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-vits)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-vits-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-vits) [![demo](https://img.shields.io/badge/demo-try%20it-blue)](https://huggingface.co/spaces/EMTIAZZ/bangladeshi-bangla-tts-demo-vits) [![Hugging Face downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Femtiazz-hf-stats.pages.dev%2Fapi%2Fdownloads%3Frepo%3Dmodels%2FEMTIAZZ%2Fbangladeshi-bangla-tts-vits)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-vits)
 
 Single-speaker (female) end-to-end TTS built with Coqui TTS. No separate vocoder, 22,050 Hz output, fast enough
 for a CPU. This is the model the [audio comparisons](../../docs/audio-comparisons/) were made with.

@@ -2,7 +2,7 @@
 
 # 05 · Orpheus 3B + LoRA (LLM-based TTS)
 
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-high--data-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-orpheus-3b-high-data) [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-small--data-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-orpheus-3b-small-data)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-high--data-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-orpheus-3b-high-data) [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-small--data-yellow?logo=huggingface)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-orpheus-3b-small-data) [![Hugging Face downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Femtiazz-hf-stats.pages.dev%2Fapi%2Fdownloads%3Frepo%3Dmodels%2FEMTIAZZ%2Fbangladeshi-bangla-tts-orpheus-3b-high-data%2Cmodels%2FEMTIAZZ%2Fbangladeshi-bangla-tts-orpheus-3b-small-data)](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-orpheus-3b-high-data)
 
 LoRA adapters that teach [Orpheus 3B](https://huggingface.co/canopylabs/orpheus-3b-0.1-pretrained), a Llama-based
 model that emits SNAC audio tokens, to speak Bangla. Emotion tags like `<laugh>` and `<sigh>` still work.
